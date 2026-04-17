@@ -1,0 +1,189 @@
+<idea-plugin>
+    <id>com.lenovo.drj.kotlin</id>
+    <name>Lenovo DRJ Kotlin Analyzer</name>
+    <vendor email="support@lenovo.com" url="https://www.lenovo.com">Lenovo</vendor>
+
+    <description><![CDATA[
+    A comprehensive Kotlin code analyzer plugin for IntelliJ IDEA and Android Studio.
+    
+    <h2>Features</h2>
+    <ul>
+        <li><b>Security Analysis</b>: Detects hardcoded secrets, SQL injection risks, path traversal, unsafe deserialization, and resource leaks</li>
+        <li><b>Code Quality</b>: Identifies commented-out code, naming convention violations, and exception handling issues</li>
+        <li><b>Localization</b>: Detects Chinese characters in comments for international collaboration</li>
+        <li><b>Quick Fixes</b>: Provides automated fixes for common issues</li>
+    </ul>
+    
+    <h2>Rules</h2>
+    <ul>
+        <li>KT-CHN001: Chinese characters in comments</li>
+        <li>KT-SEC001: Hardcoded sensitive information</li>
+        <li>KT-SEC002: Path traversal risk</li>
+        <li>KT-SEC003: SQL injection risk</li>
+        <li>KT-SEC004: Unsafe deserialization</li>
+        <li>KT-SEC005: Insecure random number generator</li>
+        <li>KT-SEC006: Regex DoS risk</li>
+        <li>KT-SEC007: Resource leak</li>
+        <li>KT-EXC001: printStackTrace usage</li>
+        <li>KT-CODE001: Commented-out code</li>
+        <li>KT-NAME001: Naming convention violation</li>
+    </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+    <depends>org.jetbrains.kotlin</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Settings -->
+        <projectConfigurable
+            parentId="tools"
+            instance="com.lenovo.drj.kotlin.settings.DrjSettingsConfigurable"
+            id="com.lenovo.drj.kotlin.settings"
+            displayName="DRJ Kotlin Analyzer"/>
+        
+        <projectService
+            serviceImplementation="com.lenovo.drj.kotlin.settings.DrjInspectionSettings"/>
+
+        <!-- Localization Inspections -->
+        <localInspection
+            language="kotlin"
+            groupPath="Kotlin"
+            groupBundle="messages.InspectionBundle"
+            groupKey="group.localization"
+            shortName="KtChn001"
+            bundle="messages.InspectionBundle"
+            key="inspection.chn001.name"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.lenovo.drj.kotlin.inspections.localization.ChineseInCommentsInspection"/>
+
+        <!-- Security Inspections -->
+        <localInspection
+            language="kotlin"
+            groupPath="Kotlin"
+            groupBundle="messages.InspectionBundle"
+            groupKey="group.security"
+            shortName="KtSec001"
+            bundle="messages.InspectionBundle"
+            key="inspection.sec001.name"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.lenovo.drj.kotlin.inspections.security.HardcodedSecretsInspection"/>
+
+        <localInspection
+            language="kotlin"
+            groupPath="Kotlin"
+            groupBundle="messages.InspectionBundle"
+            groupKey="group.security"
+            shortName="KtSec002"
+            bundle="messages.InspectionBundle"
+            key="inspection.sec002.name"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.lenovo.drj.kotlin.inspections.security.PathTraversalInspection"/>
+
+        <localInspection
+            language="kotlin"
+            groupPath="Kotlin"
+            groupBundle="messages.InspectionBundle"
+            groupKey="group.security"
+            shortName="KtSec003"
+            bundle="messages.InspectionBundle"
+            key="inspection.sec003.name"
+            enabledByDefault="true"
+            level="ERROR"
+            implementationClass="com.lenovo.drj.kotlin.inspections.security.SqlInjectionInspection"/>
+
+        <localInspection
+            language="kotlin"
+            groupPath="Kotlin"
+            groupBundle="messages.InspectionBundle"
+            groupKey="group.security"
+            shortName="KtSec004"
+            bundle="messages.InspectionBundle"
+            key="inspection.sec004.name"
+            enabledByDefault="true"
+            level="ERROR"
+            implementationClass="com.lenovo.drj.kotlin.inspections.security.UnsafeDeserializationInspection"/>
+
+        <localInspection
+            language="kotlin"
+            groupPath="Kotlin"
+            groupBundle="messages.InspectionBundle"
+            groupKey="group.security"
+            shortName="KtSec005"
+            bundle="messages.InspectionBundle"
+            key="inspection.sec005.name"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.lenovo.drj.kotlin.inspections.security.InsecureRandomInspection"/>
+
+        <localInspection
+            language="kotlin"
+            groupPath="Kotlin"
+            groupBundle="messages.InspectionBundle"
+            groupKey="group.security"
+            shortName="KtSec006"
+            bundle="messages.InspectionBundle"
+            key="inspection.sec006.name"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.lenovo.drj.kotlin.inspections.security.RegexDosInspection"/>
+
+        <localInspection
+            language="kotlin"
+            groupPath="Kotlin"
+            groupBundle="messages.InspectionBundle"
+            groupKey="group.security"
+            shortName="KtSec007"
+            bundle="messages.InspectionBundle"
+            key="inspection.sec007.name"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.lenovo.drj.kotlin.inspections.security.ResourceLeakInspection"/>
+
+        <!-- Reliability Inspections -->
+        <localInspection
+            language="kotlin"
+            groupPath="Kotlin"
+            groupBundle="messages.InspectionBundle"
+            groupKey="group.reliability"
+            shortName="KtExc001"
+            bundle="messages.InspectionBundle"
+            key="inspection.exc001.name"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.lenovo.drj.kotlin.inspections.reliability.PrintStackTraceInspection"/>
+
+        <!-- Maintainability Inspections -->
+        <localInspection
+            language="kotlin"
+            groupPath="Kotlin"
+            groupBundle="messages.InspectionBundle"
+            groupKey="group.maintainability"
+            shortName="KtCode001"
+            bundle="messages.InspectionBundle"
+            key="inspection.code001.name"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.lenovo.drj.kotlin.inspections.maintainability.CommentedCodeInspection"/>
+
+        <!-- Naming Inspections -->
+        <localInspection
+            language="kotlin"
+            groupPath="Kotlin"
+            groupBundle="messages.InspectionBundle"
+            groupKey="group.naming"
+            shortName="KtName001"
+            bundle="messages.InspectionBundle"
+            key="inspection.name001.name"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.lenovo.drj.kotlin.inspections.naming.NamingConventionInspection"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="org.jetbrains.kotlin">
+        <supportsKotlinPluginMode supportsK1="true" supportsK2="true"/>
+    </extensions>
+</idea-plugin>

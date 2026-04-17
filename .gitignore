@@ -1,0 +1,35 @@
+# Gradle
+.gradle/
+.intellijPlatform/
+build/
+out/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kotlin
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Kotlin compiler
+.kotlin/
+
+# Local configuration
+local.properties
+
+# Claude Code CLI
+.claude/
+
+# Ralph
+.ralph
+.ralphrc

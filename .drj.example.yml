@@ -1,0 +1,49 @@
+# DRJ Kotlin Analyzer Configuration Example
+# Copy this file to .drj.yml in your project root and customize as needed
+
+version: "1.0"
+
+# Global settings applied to all rules
+global:
+  # Allow Chinese characters in test files
+  allowChineseInTestFiles: true
+
+  # Custom sensitive variable patterns (in addition to defaults)
+  # sensitiveVariablePatterns:
+  #   - "apiSecret"
+  #   - "privateToken"
+
+  # Strict naming convention mode
+  strictNamingConvention: false
+
+# Per-rule configuration
+rules:
+  # Disable Chinese in comments check for this project
+  KT-CHN001:
+    enabled: false
+
+  # Elevate hardcoded secrets to ERROR level
+  KT-SEC001:
+    enabled: true
+    severity: error
+    customPatterns:
+      - "apiSecret"
+      - "privateToken"
+
+  # Disable path traversal check (if using a framework that handles this)
+  # KT-SEC002:
+  #   enabled: false
+
+  # SQL injection check options
+  KT-SEC003:
+    severity: error
+
+  # Customize resource leak detection
+  KT-SEC007:
+    severity: warning
+
+  # Strict naming convention
+  KT-NAME001:
+    severity: warning
+    options:
+      strictMode: true

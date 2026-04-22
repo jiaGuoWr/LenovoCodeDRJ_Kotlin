@@ -88,7 +88,7 @@ class SecurityViolations {
 
     fun dangerousRegex() {
         // 危险：可能导致灾难性回溯的正则表达式
-        val regex1 = /"(a+)+".toRegex()
+        val regex1 = "(a+)+".toRegex()
         val regex2 = "(a+)+$".toRegex()
         val regex3 = "([a-zA-Z]+)*".toRegex()
 

@@ -43,7 +43,11 @@ A comprehensive Kotlin code analyzer plugin for IntelliJ IDEA and Android Studio
 
 ### From JetBrains Marketplace
 
-*Coming soon*
+1. Open **Settings/Preferences > Plugins > Marketplace**
+2. Search for **"Lenovo DRJ Kotlin Analyzer"**
+3. Click **Install** and restart the IDE
+
+Or visit: https://plugins.jetbrains.com/plugin/com.lenovo.drj.kotlin
 
 ## Quick Start
 

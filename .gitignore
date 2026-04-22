@@ -30,6 +30,10 @@ local.properties
 # Claude Code CLI
 .claude/
 
+# Signing keys
+.signing/
+
 # Ralph
 .ralph
 .ralphrc
+/.cursor

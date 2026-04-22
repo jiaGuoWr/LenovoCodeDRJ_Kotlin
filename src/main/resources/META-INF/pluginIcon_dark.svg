@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5BA0E6"/>
+      <stop offset="100%" stop-color="#3A7BBF"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 2 L36 10 L36 22 C36 30 28 36 20 38 C12 36 4 30 4 22 L4 10 Z" fill="url(#shieldGrad)" stroke="#7FC4FF" stroke-width="1"/>
+  <path d="M14 20 L18 24 L26 16" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="20" y="35" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="5" font-weight="bold" fill="#A0CFFF">DRJ</text>
+</svg>
